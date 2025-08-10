@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rocket League — Guide visuel (Complet)</title>
+<meta name="description" content="Guide visuel Rocket League — voitures, joueurs par région, structures eSport, rangs expliqués un par un.">
+<style>
+:root{
+  --bg1:#061021; --bg2:#0f1724; --text:#eaf2ff; --card-bg: rgba(18,22,28,0.75);
+  --accent:#ff7b2d; --muted: rgba(234,242,255,0.72); --glass: rgba(255,255,255,0.03);
+  --max-width:1180px;
+}
+body.light{
+  --bg1:#f6f8fb; --bg2:#eef1f6; --text:#051028; --card-bg: rgba(255,255,255,0.95);
+  --accent:#ff6f1f; --muted: rgba(5,16,40,0.64); --glass: rgba(0,0,0,0.02);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text); background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  background-size:400% 400%; animation:bg 20s linear infinite; -webkit-font-smoothing:antialiased;
+  transition:background .35s,color .25s;
+}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.header{
+  position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px; gap:12px; backdrop-filter: blur(8px);
+  background:linear-gradient(180deg, rgba(0,0,0,0.14), rgba(0,0,0,0.06));
+  border-bottom:1px solid rgba(255,255,255,0.02);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.brand .logo-mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,var(--accent),#ffb37a);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.brand h1{font-size:16px;margin:0;color:var(--accent)}
+.header-actions{display:flex; gap:10px; align-items:center}
+#themeToggle{background:none;border:0;font-size:20px;cursor:pointer;color:var(--text)}
+
+nav{display:flex; gap:8px; padding:10px 18px; justify-content:center; flex-wrap:wrap; border-bottom:1px solid rgba(255,255,255,0.02)}
+nav a{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:10px; font-weight:700; transition:all .16s}
+nav a.active, nav a:hover{ background:linear-gradient(90deg,var(--accent), #ff9a55); color:#fff; transform:translateY(-3px)}
+
+.container{max-width:var(--max-width); margin:18px auto; padding:12px}
+
+.section-title{color:var(--accent); text-align:center; margin-bottom:10px; font-size:20px}
+
+/* cards */
+.cards{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--card-bg); padding:14px; border-radius:14px; box-shadow: 0 8px 30px rgba(2,6,12,0.5);
+  transition:transform .18s ease, box-shadow .18s; cursor:pointer; overflow:hidden;
+  display:flex; flex-direction:column; gap:10px;
+}
+.card:hover{transform:translateY(-6px)}
+.card .thumb{width:100%; height:150px; display:block; border-radius:10px; overflow:hidden; background:var(--glass); display:flex; align-items:center; justify-content:center}
+.card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.card h3{margin:0;font-size:16px}
+.card p.desc{margin:0;font-size:13px;color:var(--muted)}
+
+/* detail view full screen */
+.detail-view{
+  position:fixed; inset:0; display:none; z-index:200; align-items:flex-start; justify-content:center; padding:28px;
+  background:linear-gradient(180deg, rgba(2,6,12,0.75), rgba(2,6,12,0.92));
+  overflow:auto;
+}
+.detail-panel{
+  width:100%; max-width:980px; background:var(--card-bg); border-radius:14px; padding:18px; box-shadow:0 30px 80px rgba(0,0,0,0.75);
+  transform:translateY(20px); opacity:0; transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .28s;
+}
+.detail-view.show .detail-panel{ transform:translateY(0); opacity:1 }
+.detail-header{ display:flex; align-items:center; gap:12px; justify-content:space-between; margin-bottom:12px}
+.detail-header .left{display:flex; gap:12px; align-items:center}
+.detail-header .left .thumb{width:84px;height:84px;border-radius:10px; overflow:hidden; flex:0 0 84px}
+.detail-body{ display:grid; grid-template-columns: 1fr 340px; gap:18px; align-items:start }
+@media(max-width:980px){ .detail-body{grid-template-columns:1fr} .detail-panel{padding:14px} }
+.side-card{background:var(--glass); padding:12px; border-radius:10px; color:var(--muted)}
+.side-card h4{margin:0 0 8px 0; color:var(--accent)}
+
+.rank-card{
+  display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--card-bg); padding:16px; border-radius:12px;
+  box-shadow:0 8px 30px rgba(2,6,12,0.45);
+}
+.rank-vis{width:140px; height:86px; border-radius:8px; background:var(--glass); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--muted)}
+.rank-meta{flex:1; padding-left:12px}
+.rank-controls{display:flex; gap:8px; align-items:center}
+
+/* footer */
+footer{max-width:var(--max-width); margin:20px auto 60px auto; padding:12px; color:var(--muted); text-align:center; font-size:13px}
+
+/* buttons etc */
+.btn{display:inline-block;background:linear-gradient(90deg,var(--accent),#ff9a55); color:#fff; padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer}
+.small-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+
+/* responsive */
+@media(max-width:640px){
+  header{padding:10px}
+  .card .thumb{height:120px}
+  .detail-body{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+  <div class="header" role="banner">
+    <div class="brand">
+      <div class="logo-mark">RL</div>
+      <div>
+        <h1>Rocket League — Guide visuel</h1>
+        <div style="font-size:12px;color:var(--muted)">Vignettes → Fiches — joueurs par région, structures, voitures et rangs</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" title="Basculer thème">🌙</button>
+    </div>
+  </div>
+
+  <nav role="navigation" aria-label="Navigation principale">
+    <a href="#" data-section="accueil" class="active" onclick="showSection('accueil', this)">Accueil</a>
+    <a href="#" data-section="rangs" onclick="showSection('rangs', this)">Rangs</a>
+    <a href="#" data-section="voitures" onclick="showSection('voitures', this)">Voitures</a>
+    <a href="#" data-section="joueurs" onclick="showSection('joueurs', this)">Joueurs</a>
+    <a href="#" data-section="structures" onclick="showSection('structures', this)">Structures</a>
+  </nav>
+
+  <main class="container" id="main">
+    <!-- ACCUEIL -->
+    <section id="accueil" class="active" aria-labelledby="accueil-title">
+      <h2 id="accueil-title" class="section-title">Qu'est-ce que Rocket League ?</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="thumb" id="home-thumb-1"></div>
+          <h3>Le concept</h3>
+          <p class="desc">Jeu hybride entre conduite et football : matchs 3v3, aériens, dribbles et rotations. Accessible et compétitif.</p>
+        </div>
+        <div class="card">
+          <div class="thumb" id="home-thumb-2"></div>
+          <h3>Scène compétitive</h3>
+          <p class="desc">Des circuits régionaux jusqu'à la RLCS mondiale : équipes professionnelles, joueurs stars et métas évolutifs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANGS : un par un -->
+    <section id="rangs" aria-labelledby="rangs-title" style="display:none; opacity:0; transform:translateY(10px); transition:all .28s;">
+      <h2 id="rangs-title" class="section-title">Rangs — expliqué pas à pas</h2>
+      <div style="margin:14px 0; display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap">
+        <button class="small-btn" onclick="prevRank()">← Précédent</button>
+        <div id="rank-indicator" style="min-width:220px; text-align:center; color:var(--muted)"></div>
+        <button class="small-btn" onclick="nextRank()">Suivant →</button>
+      </div>
+      <div style="max-width:var(--max-width); margin:12px auto;">
+        <div id="rank-card-container"></div>
+      </div>
+    </section>
+
+    <!-- VOITURES -->
+    <section id="voitures" style="display:none; opacity:0; transform:translateY(10px); transition:all .28s;">
+      <h2 class="section-title">Voitures — liste condensée</h2>
+      <div class="cards" id="voitures-list"></div>
+    </section>
+
+    <!-- JOUEURS -->
+    <section id="joueurs" style="display:none; opacity:0; transform:translateY(10px); transition:all .28s;">
+      <h2 class="section-title">Joueurs marquants — filtres par région</h2>
+      <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="filterPlayers('all')">Tous</button>
+        <button class="btn" style="background:linear-gradient(90deg,#1f9dff,#2ad2ff)" onclick="filterPlayers('eu')">Europe</button>
+        <button class="btn" style="background:linear-gradient(90deg,#ff6f6f,#ffb36f)" onclick="filterPlayers('na')">Amérique du Nord</button>
+        <button class="btn" style="background:linear-gradient(90deg,#9b6fff,#d59bff)" onclick="filterPlayers('oce')">Océanie</button>
+        <button class="btn" style="background:linear-gradient(90deg,#7bffb8,#3fe8a8)" onclick="filterPlayers('sa')">Amérique du Sud</button>
+        <button class="btn" style="background:linear-gradient(90deg,#ffd36f,#ff9a6f)" onclick="filterPlayers('asia')">Asie / MENA</button>
+      </div>
+      <div class="cards" id="joueurs-list"></div>
+    </section>
+
+    <!-- STRUCTURES -->
+    <section id="structures" style="display:none; opacity:0; transform:translateY(10px); transition:all .28s;">
+      <h2 class="section-title">Structures eSport — par région</h2>
+      <div class="cards" id="structures-list"></div>
+    </section>
+
+  </main>
+
+  <footer>Contenu rédactionnel compilé — images SVG générées dynamiquement. Sources textuelles : Rocket League Wiki, Liquipedia, archives publiques.</footer>
+
+  <!-- DETAIL -->
+  <div class="detail-view" id="detail-view" aria-hidden="true">
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="detail-header">
+        <div class="left">
+          <div class="thumb" id="detail-thumb" aria-hidden="true"></div>
+          <div>
+            <div id="detail-title" style="font-weight:800;font-size:18px;color:var(--accent)"></div>
+            <div id="detail-sub" style="color:var(--muted);font-size:13px;margin-top:6px"></div>
+          </div>
+        </div>
+        <div>
+          <button class="btn" onclick="closeDetail()" title="Fermer">Retour</button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div id="detail-main">
+          <div id="detail-desc" style="color:var(--muted);line-height:1.55"></div>
+        </div>
+        <aside>
+          <div class="side-card" id="detail-side"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ------------------ Générateurs SVG légers (remplaçables) ------------------ */
+function encodeSVG(svg){ return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg); }
+function hashCode(str){ let h=0; for(let i=0;i<str.length;i++){h=(h<<5)-h+str.charCodeAt(i); h|=0;} return h; }
+
+function avatarSVG(name, seed=0, w=240, h=240){
+  const palettes = [
+    ['#0f172a','#1e3a8a','#60a5fa'],
+    ['#231942','#6d28d9','#a78bfa'],
+    ['#042a2b','#0ea5a0','#34d399'],
+    ['#2a1a1f','#ff5c7c','#ffb5c5'],
+    ['#1f2937','#ff7b2d','#ffd59e'],
+    ['#0f172a','#00bcd4','#4dd0e1'],
+    ['#111827','#84cc16','#bef264']
+  ];
+  const idx = Math.abs(hashCode(name)+seed) % palettes.length;
+  const p = palettes[idx];
+  const initials = name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>
+    <defs>
+      <linearGradient id='g${idx}' x1='0' x2='1'><stop offset='0' stop-color='${p[1]}'/><stop offset='1' stop-color='${p[2]}'/></linearGradient>
+    </defs>
+    <rect width='100%' height='100%' rx='18' fill='url(#g${idx})' />
+    <g fill='rgba(255,255,255,0.95)' font-family='Inter, Arial' font-weight='700' font-size='48' text-anchor='middle'>
+      <text x='50%' y='55%' dominant-baseline='middle'>${initials}</text>
+    </g>
+    <text x='50%' y='92%' font-family='Inter, Arial' font-size='12' text-anchor='middle' fill='rgba(255,255,255,0.9)'>${name}</text>
+  </svg>`;
+  return encodeSVG(svg);
+}
+
+function logoSVG(name, seed=0, w=640, h=240){
+  const colors = ['#ffb37a','#ffd36f','#a78bfa','#7bd389','#66ccff','#ff9ab8'];
+  const c = colors[Math.abs(hashCode(name)+seed) % colors.length];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>
+    <rect width='100%' height='100%' rx='18' fill='#071122'/>
+    <g transform='translate(28,28)'>
+      <circle cx='80' cy='64' r='44' fill='${c}' opacity='0.98'/>
+      <path d='M180 20 L280 20 L320 80 L180 80 Z' fill='rgba(255,255,255,0.06)'/>
+    </g>
+    <text x='50%' y='70%' text-anchor='middle' font-family='Inter, Arial' font-size='36' fill='#fff' font-weight='800'>${name}</text>
+  </svg>`;
+  return encodeSVG(svg);
+}
+
+function carSVG(name, seed=0, w=640, h=300){
+  const palette = ['#ff7b2d','#2ac7ff','#a76dff','#ff6fbf','#7be07c','#ffd56f'];
+  const main = palette[Math.abs(hashCode(name)+seed) % palette.length];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>
+    <rect width='100%' height='100%' rx='18' fill='#061021'/>
+    <defs><linearGradient id='mg' x1='0' x2='1'><stop offset='0' stop-color='${main}'/><stop offset='1' stop-color='#111'/></linearGradient></defs>
+    <rect x='24' y='48' rx='20' width='${w-48}' height='140' fill='url(#mg)' opacity='0.95'/>
+    <circle cx='160' cy='220' r='28' fill='#0b0b0b'/>
+    <circle cx='480' cy='220' r='28' fill='#0b0b0b'/>
+    <text x='50%' y='36' font-family='Inter' text-anchor='middle' fill='#fff' font-size='30' font-weight='700'>${name}</text>
+  </svg>`;
+  return encodeSVG(svg);
+}
+
+/* ------------------ Données : Voitures, Joueurs (~30), Structures (~20), Rangs ------------------ */
+
+/* VOITURES (exemples) */
+const voitures = [
+  {nom:'Octane', legende:'Polyvalente et incontournable', img: carSVG('Octane'), details:`Hitbox équilibrée, excellente pour dribbles, aériens et contrôles rapprochés. L'Octane est l'outil de prédilection des joueurs cherchant polyvalence.`},
+  {nom:'Fennec', legende:'Forme carrée, précision', img: carSVG('Fennec'), details:`Même hitbox que l'Octane mais forme carrée avantageuse pour le contrôle visuel et les flicks.`},
+  {nom:'Dominus', legende:'Parfaite pour les flicks', img: carSVG('Dominus'), details:`Hitbox longue idéale pour flicks puissants et passes tendues.`},
+  {nom:'Breakout', legende:'Stable et linéaire', img: carSVG('Breakout'), details:`Précise pour les lignes droites et les frappes à plat.`},
+  {nom:'Batmobile', legende:'Tir tendu', img: carSVG('Batmobile'), details:`Profil bas, propice aux trajectoires roulantes et aux tirs très rapides.`},
+  {nom:'Endo', legende:'Équilibre et style', img: carSVG('Endo'), details:`Design moderne et contrôle fluide, bon pour les dribbles nets.`},
+  {nom:'Plank', legende:'Original', img: carSVG('Plank'), details:`Hitbox unique, utilisé parfois pour surprendre l’adversaire.`},
+  {nom:'Merc', legende:'Présence', img: carSVG('Merc'), details:`Grande taille, plus utilisé pour setups ou fun than pro meta.`}
+];
+
+/* JOUEURS (≈30) - region : eu / na / oce / sa / asia */
+const joueurs = [
+  {nom:'Kaydop', region:'eu', img: avatarSVG('Kaydop'), legende:'Triplé champion du monde', details:`Alexandre "Kaydop" — Carrière : multiple titres internationaux. Style : constance, rotations sûres, lectures de jeu impeccables. Palmarès : nombreux titres en LAN et MVPs.`},
+  {nom:'M0nkeyM00n', region:'eu', img: avatarSVG('M0nkeyM00n'), legende:'Capitaine & stratège', details:`Leader naturel, excellent en adaptation stratégique, pilier de Team BDS.`},
+  {nom:'Fairy Peak!', region:'eu', img: avatarSVG('Fairy Peak!'), legende:'Créatif aérien', details:`Connu pour plays hautement techniques et créativité aérienne.`},
+  {nom:'Turbopolsa', region:'eu', img: avatarSVG('Turbopolsa'), legende:'Multiples titres', details:`Sebastian "Turbopolsa" — clutch player avec collection de titres internationaux.`},
+  {nom:'Scrub Killa', region:'eu', img: avatarSVG('Scrub Killa'), legende:'Polyvalent et agressif', details:`Excellent en 1v1 et plays individuels, très dangereux offensivement.`},
+  {nom:'KayZ', region:'eu', img: avatarSVG('KayZ'), legende:'Attaquant moderne', details:`Placement, timing et finition sont ses points forts.`},
+
+  {nom:'Jstn', region:'na', img: avatarSVG('Jstn'), legende:'But historique', details:`Justin "Jstn" — célèbre pour le but en overtime RLCS 2018. Style : mécaniques explosifs et créativité.`},
+  {nom:'Squishy', region:'na', img: avatarSVG('Squishy'), legende:'Créateur & pro', details:`Mariano "Squishy" — influenceur, joueur hautement créatif et multiple champion.`},
+  {nom:'Firstkiller', region:'na', img: avatarSVG('Firstkiller'), legende:'Mécaniques de haut niveau', details:`Réactivité et aim, star NA réputée pour mécaniques brutes.`},
+  {nom:'Gimmick', region:'na', img: avatarSVG('Gimmick'), legende:'Finisseur clutch', details:`Très bon pour convertir des passes en buts en situation tendue.`},
+  {nom:'GarrettG', region:'na', img: avatarSVG('GarrettG'), legende:'Pionnier NA', details:`Référence historique sur la scène NA, style agressif.`},
+  {nom:'Rizzo', region:'na', img: avatarSVG('Rizzo'), legende:'Capitaine & stratège', details:`Lecture d'équipe, rotations sûres et leadership.`},
+
+  {nom:'ViolentPanda', region:'oce', img: avatarSVG('ViolentPanda'), legende:'Consistant', details:`Positionnel solide, routines fiables et jeu intelligent.`},
+  {nom:'JKnaps', region:'oce', img: avatarSVG('JKnaps'), legende:'Polyvalent', details:`Flexibilité entre positions, adaptabilité.`},
+  {nom:'Alpha54', region:'oce', img: avatarSVG('Alpha54'), legende:'Technique fine', details:`Contrôles fins et mécaniques propres.`},
+
+  {nom:'Flakes', region:'sa', img: avatarSVG('Flakes'), legende:'Star montante', details:`Jeune talent SA, connu pour plays explosifs.`},
+  {nom:'Maestro', region:'sa', img: avatarSVG('Maestro'), legende:'Créatif', details:`Excellent dans la création de jeu et passes.`},
+
+  {nom:'Kairi', region:'asia', img: avatarSVG('Kairi'), legende:'Main experte', details:`Précis en aériens et timing.`},
+  {nom:'Nonsense', region:'asia', img: avatarSVG('Nonsense'), legende:'Endurant', details:`Bonne endurance et adaptabilité.`},
+  {nom:'Zephyr', region:'asia', img: avatarSVG('Zephyr'), legende:'Technique asiatique', details:`Style rapide, aériens faibles précis.`},
+
+  /* autres historiques/contemporains */
+  {nom:'Kuxir', region:'eu', img: avatarSVG('Kuxir'), legende:'Légende OG', details:`Génération fondatrice, plays techniques et influence historique.`},
+  {nom:'Metsanauris', region:'eu', img: avatarSVG('Metsanauris'), legende:'Pro complet', details:`Très bon en passes et rotations.`},
+  {nom:'Leaf', region:'eu', img: avatarSVG('Leaf'), legende:'Talent brut', details:`Joueur explosif et créatif.`},
+  {nom:'Atomic', region:'na', img: avatarSVG('Atomic'), legende:'Défenseur solide', details:`Spécialiste clears & defensive plays.`},
+  {nom:'Orion', region:'sa', img: avatarSVG('Orion'), legende:'Contrôle de balle', details:`Dribbles et playmaking naturel.`}
+];
+
+/* STRUCTURES (~20) */
+const structures = [
+  {nom:'Team BDS', region:'eu', img: logoSVG('Team BDS'), legende:'Champion du monde 2022', details:`Organisation suisse, champions RLCS 2022. Forte structure de formation et stratégie rigoureuse.`},
+  {nom:'Karmine Corp', region:'eu', img: logoSVG('Karmine Corp'), legende:'Phénomène FR', details:`Massive fanbase, visibilité médiatique, focus sur talents français.`},
+  {nom:'Team Vitality', region:'eu', img: logoSVG('Team Vitality'), legende:'Organisation historique', details:`Présence multigaming, academy et investissements.`},
+  {nom:'Fnatic', region:'eu', img: logoSVG('Fnatic'), legende:'Legacy', details:`Structure européenne classique, soutient jeunes talents.`},
+  {nom:'PSG Esports', region:'eu', img: logoSVG('PSG Esports'), legende:'Synergie foot/RL', details:`Synergie avec marque football, forte visibilité.`},
+  {nom:'G2 Esports', region:'na', img: logoSVG('G2 Esports'), legende:'Présence globale', details:`Brand global avec push marketing important.`},
+  {nom:'NRG', region:'na', img: logoSVG('NRG'), legende:'Puissance NA', details:`Rosters historiques et résultats notables.`},
+  {nom:'FaZe Clan', region:'na', img: logoSVG('FaZe Clan'), legende:'Marketing fort', details:`Forte présence médias et events.`},
+  {nom:'Moist Esports', region:'na', img: logoSVG('Moist Esports'), legende:'Content-first', details:`Fondée par content creator, mise sur spectacle.`},
+  {nom:'Cloud9 RL', region:'na', img: logoSVG('Cloud9'), legende:'Investissement jeune', details:`Développement jeunes joueurs.`},
+  {nom:'Team Envy', region:'na', img: logoSVG('Team Envy'), legende:'Historique', details:`Organisation avec longue présence.`},
+  {nom:'Spacestation', region:'na', img: logoSVG('Spacestation'), legende:'Stable', details:`Bonne consistance en résultats et contenu.`},
+  {nom:'Endpoint', region:'eu', img: logoSVG('Endpoint'), legende:'Scene EU', details:`Présence et développement local.`},
+  {nom:'Excel Esports', region:'eu', img: logoSVG('Excel'), legende:'Academy', details:`Mise sur formation et academy.`},
+  {nom:'Splyce', region:'eu', img: logoSVG('Splyce'), legende:'Histoire', details:`Présence historique sur la scène RL.`},
+  {nom:'Complexity', region:'na', img: logoSVG('Complexity'), legende:'Multi-regional', details:`Organisation solide et sponsorisée.`},
+  {nom:'TSM', region:'na', img: logoSVG('TSM'), legende:'Brand majeur', details:`Marketing puissant et reach global.`},
+  {nom:'Rival', region:'na', img: logoSVG('Rival'), legende:'Formation', details:`Axée sur compétition & formation.`},
+  {nom:'G2 Gaming', region:'eu', img: logoSVG('G2'), legende:'Push global', details:`Marque reconnue et expansion.`},
+  {nom:'Team Falcons', region:'sa', img: logoSVG('Team Falcons'), legende:'Présence SA', details:`Soutient talents sud-américains.`}
+];
+
+/* RANGS (ordre) */
+const ranks = [
+  {name:'Bronze', tier:'Débutant', color:'#7c4a23', desc:'Notions de base : conduite, coups simples, gestion du boost, rotations basiques.'},
+  {name:'Silver', tier:'Apprenti', color:'#9ea7b9', desc:'Meilleure compréhension de la rotation, premières approches aériennes, meilleur usage du boost.'},
+  {name:'Gold', tier:'Intermédiaire', color:'#ffd36f', desc:'Contrôle de balle, passes, tirs plus précis, amélioration du positionnement.'},
+  {name:'Platinum', tier:'Confirmé', color:'#a6f3b1', desc:'Aériens plus fréquents, meilleures décisions en transition et défense.'},
+  {name:'Diamond', tier:'Avancé', color:'#7bd3ff', desc:'Mécaniques solides, rotations avancées, prise d’initiative en attaque.'},
+  {name:'Champion', tier:'Expert', color:'#f0b3ff', desc:'Jeu de haut niveau, exécution technique et jeu collectif précis.'},
+  {name:'Grand Champion', tier:'Élite', color:'#ffd6a6', desc:'Mécaniques pro, régularité et lecture tactique avancée.'},
+  {name:'Supersonic Legend', tier:'Top', color:'#ffd36f', desc:'Compétences au plus haut niveau : micro-décisions, vitesse d’exécution, créativité.'}
+];
+
+/* ------------------ Rendering fonctions ------------------ */
+
+function makeImgElement(src, alt){
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt || '';
+  img.loading = 'lazy';
+  return img;
+}
+
+function renderList(dataset, containerId, type){
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  dataset.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    const thumb = document.createElement('div'); thumb.className='thumb';
+    const imgEl = makeImgElement(item.img, item.nom);
+    thumb.appendChild(imgEl);
+    const title = document.createElement('h3'); title.textContent = item.nom;
+    const desc = document.createElement('p'); desc.className='desc'; desc.textContent = item.legende;
+    card.appendChild(thumb); card.appendChild(title); card.appendChild(desc);
+    card.addEventListener('click', ()=> openDetail(item, type));
+    container.appendChild(card);
+  });
+}
+
+/* home thumbs */
+document.getElementById('home-thumb-1').appendChild(makeImgElement(carSVG('Rocket'), 'Rocket'));
+document.getElementById('home-thumb-2').appendChild(makeImgElement(logoSVG('RLCS'), 'RLCS'));
+
+/* initial render */
+renderList(voitures, 'voitures-list', 'voiture');
+renderList(joueurs, 'joueurs-list', 'joueur');
+renderList(structures, 'structures-list', 'structure');
+
+/* ------------------ Sections / detail ------------------ */
+
+function showSection(id, link){
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  if(link) link.classList.add('active');
+  document.querySelectorAll('main section').forEach(s=>{
+    s.style.display = 'none'; s.style.opacity=0; s.style.transform='translateY(10px)';
+  });
+  const sec = document.getElementById(id);
+  if(sec){ sec.style.display='block'; setTimeout(()=>{ sec.style.opacity=1; sec.style.transform='translateY(0)'; },12); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* detail modal */
+function openDetail(item, type){
+  document.getElementById('detail-title').textContent = item.nom;
+  document.getElementById('detail-sub').textContent = item.legende || '';
+  const t = document.getElementById('detail-thumb'); t.innerHTML='';
+  t.appendChild(makeImgElement(item.img, item.nom));
+  document.getElementById('detail-desc').innerHTML = `<p>${item.details}</p>`;
+  const side = document.getElementById('detail-side');
+  side.innerHTML = '';
+  if(type === 'joueur'){
+    side.innerHTML = `<h4>Région</h4><div class="kv">${item.region || '—'}</div>
+      <h4>Palmarès / Notes</h4><div class="kv">Description complète dans le bloc principal. Tu peux ajouter statistiques ou vidéos ici.</div>`;
+  } else if(type === 'structure'){
+    side.innerHTML = `<h4>Région</h4><div class="kv">${item.region || '—'}</div>
+      <h4>Focus</h4><div class="kv">${item.legende || ''}</div>`;
+  } else {
+    side.innerHTML = `<h4>Détails techniques</h4><div class="kv">Hitbox & style de jeu : ${item.legende || ''}</div>`;
+  }
+  const dv = document.getElementById('detail-view');
+  dv.classList.add('show'); dv.style.display = 'flex'; dv.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail(){
+  const dv = document.getElementById('detail-view');
+  dv.classList.remove('show'); setTimeout(()=>{ dv.style.display='none'; },300);
+  dv.setAttribute('aria-hidden','true'); document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeDetail(); });
+
+/* ------------------ Players filter ------------------ */
+function filterPlayers(region){
+  const list = document.getElementById('joueurs-list');
+  list.innerHTML = '';
+  let data = joueurs;
+  if(region && region !== 'all') data = joueurs.filter(p=>p.region === region);
+  data.forEach(item=>{
+    const card = document.createElement('div'); card.className='card';
+    const thumb = document.createElement('div'); thumb.className='thumb';
+    thumb.appendChild(makeImgElement(item.img, item.nom));
+    const title = document.createElement('h3'); title.textContent = item.nom;
+    const desc = document.createElement('p'); desc.className='desc'; desc.textContent = item.legende;
+    card.appendChild(thumb); card.appendChild(title); card.appendChild(desc);
+    card.addEventListener('click', ()=> openDetail(item,'joueur'));
+    list.appendChild(card);
+  });
+}
+
+/* ------------------ Ranks one-by-one viewer ------------------ */
+let rankIndex = 0;
+function renderRank(index){
+  const r = ranks[index];
+  const container = document.getElementById('rank-card-container');
+  container.innerHTML = '';
+  const el = document.createElement('div'); el.className='rank-card';
+  const vis = document.createElement('div'); vis.className='rank-vis'; vis.textContent = r.name;
+  vis.style.background = `linear-gradient(90deg, ${r.color}, rgba(0,0,0,0.05))`;
+  const meta = document.createElement('div'); meta.className='rank-meta';
+  meta.innerHTML = `<div style="font-weight:800;color:var(--accent);font-size:16px">${r.name} — ${r.tier}</div>
+                    <div style="color:var(--muted);margin-top:8px">${r.desc}</div>`;
+  const controls = document.createElement('div'); controls.className='rank-controls';
+  controls.innerHTML = `<button class="small-btn" onclick="prevRank()">← Précédent</button>
+                        <button class="small-btn" onclick="nextRank()">Suivant →</button>`;
+  el.appendChild(vis); el.appendChild(meta); el.appendChild(controls);
+  container.appendChild(el);
+  document.getElementById('rank-indicator').textContent = `${index+1} / ${ranks.length} — ${r.name}`;
+}
+function prevRank(){ if(rankIndex>0){ rankIndex--; renderRank(rankIndex);} }
+function nextRank(){ if(rankIndex<ranks.length-1){ rankIndex++; renderRank(rankIndex);} }
+document.addEventListener('keydown',(e)=>{ if(document.querySelector('#rangs').style.display!=='none'){ if(e.key==='ArrowRight') nextRank(); if(e.key==='ArrowLeft') prevRank(); } });
+
+/* ------------------ Theme ------------------ */
+const themeBtn = document.getElementById('themeToggle');
+function setTheme(light){
+  if(light){ document.body.classList.add('light'); themeBtn.textContent='☀'; localStorage.setItem('rl_theme','light'); }
+  else{ document.body.classList.remove('light'); themeBtn.textContent='🌙'; localStorage.setItem('rl_theme','dark'); }
+}
+themeBtn.addEventListener('click', ()=> setTheme(!document.body.classList.contains('light')));
+if(localStorage.getItem('rl_theme') === 'light') setTheme(true);
+
+/* ------------------ Init ------------------ */
+showSection('accueil');
+renderRank(rankIndex);
+filterPlayers('all');
+
+/* Make sure rank section accessible when navigated directly */
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click', (e)=>{ /* prevent default handled in onclick attribute */ });
+});
+</script>
+</body>
+</html>
